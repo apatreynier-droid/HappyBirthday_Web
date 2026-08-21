@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Ms. Kulot 💌</title>
+    <link rel="icon" type="image/png" href="img/heart-beats.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ================= PRELOADER ================= -->
+    <div id="preloader">
+      <div class="preloader-content">
+        <div class="preloader-bouquet">
+          <span class="flower flower-1">🌷</span>
+          <span class="flower flower-2">🌷</span>
+          <span class="flower flower-3">🌷</span>
+          <span class="flower flower-4">🌷</span>
+          <span class="flower flower-5">🌷</span>
+
+          <div class="bouquet-heart">♥</div>
+        </div>
+
+        <p class="preloader-title script">Just a little moment...</p>
+
+        <p class="preloader-text">Preparing something special for you... 💗</p>
+
+        <div class="loading-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+    <!-- ============================================== -->
+    <div id="petal-layer"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div id="topnav">
+      <button id="backBtn" aria-label="Go back">&#8592;</button>
+      <div id="dots"></div>
+      <div class="nav-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div id="app">
+      <!-- 1. WELCOME -->
+      <section class="screen active" id="screen-welcome">
+        <div class="balloon-field" id="balloonField"></div>
+        <p class="eyebrow">a Birthday letter for</p>
+        <h1 class="title-main">Happy Birthday</h1>
+        <span class="title-name script" id="nameDisplay">Sweetheart</span>
+        <p class="lede">
+          Today is all about you. I made a little something to make your
+          birthday extra special, so I made this little surprise especially for
+          you. 🌷💌
+        </p>
+        <button class="btn solid" onclick="nextScreen()">
+          Start the Celebration ✨
+        </button>
+      </section>
+
+      <!-- 2. BOUQUET -->
+      <section class="screen" id="screen-bouquet">
+        <p class="eyebrow">for you</p>
+        <h2>A bouquet, just because</h2>
+        <div class="bouquet-wrap">
+          <svg
+            class="bouquet-svg"
+            viewBox="0 0 480 480"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-labelledby="bouquet-title bouquet-description"
+          >
+            <title id="bouquet-title">Hand-arranged tulip bouquet</title>
+            <desc id="bouquet-description">
+              A rounded bunch of overlapping pink, coral, and golden tulips with
+              curved green stems, pointed leaves, kraft paper, and a ribbon.
+            </desc>
+            <defs>
+              <linearGradient id="paper-back" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F6D7C6" />
+                <stop offset="1" stop-color="#E8A783" />
+              </linearGradient>
+              <linearGradient id="paper-front" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E9BC83" />
+                <stop offset="1" stop-color="#C98552" />
+              </linearGradient>
+              <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B65170" />
+                <stop offset="1" stop-color="#7C2949" />
+              </linearGradient>
+
+              <!-- A few bloom shapes keep the bunch organic instead of cloned. -->
+              <g
+                id="tulip-cup"
+                stroke="#4A2530"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M0 35 C-21 31 -38 14 -41 -8 C-43 -30 -30 -53 -17 -66 C-7 -59 -2 -45 0 -32 C4 -47 10 -61 22 -70 C36 -51 43 -29 40 -7 C37 15 21 31 0 35 Z"
+                />
+                <path
+                  d="M0 28 C-10 7 -8 -18 0 -35 C12 -16 16 6 0 28 Z"
+                  fill="#FFF7EF"
+                  stroke="none"
+                  opacity=".18"
+                />
+                <path
+                  d="M0 -32 C-2 -9 -2 11 0 30"
+                  fill="none"
+                  stroke="#5D2732"
+                  stroke-width="2"
+                  opacity=".38"
+                />
+              </g>
+              <g
+                id="tulip-open"
+                stroke="#4A2530"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M0 36 C-24 31 -44 12 -43 -13 C-42 -35 -25 -55 -11 -67 C-3 -53 -1 -42 0 -30 C6 -47 14 -63 27 -70 C42 -48 46 -26 40 -5 C34 17 20 32 0 36 Z"
+                />
+                <path
+                  d="M0 28 C-12 4 -8 -23 0 -40 C15 -18 19 6 0 28 Z"
+                  fill="#FFF7EF"
+                  stroke="none"
+                  opacity=".2"
+                />
+                <path
+                  d="M0 -39 C-3 -13 -2 11 0 31"
+                  fill="none"
+                  stroke="#5D2732"
+                  stroke-width="2"
+                  opacity=".38"
+                />
+              </g>
+              <g
+                id="tulip-side"
+                stroke="#4A2530"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M-2 34 C-22 30 -34 13 -31 -10 C-28 -34 -15 -53 2 -68 C14 -53 21 -38 21 -21 C32 -37 41 -43 51 -46 C55 -23 48 0 34 17 C23 30 11 35 -2 34 Z"
+                />
+                <path
+                  d="M2 -45 C8 -22 9 4 -2 30"
+                  fill="none"
+                  stroke="#5D2732"
+                  stroke-width="2"
+                  opacity=".38"
+                />
+                <path
+                  d="M15 -19 C29 -30 39 -32 47 -33 C44 -11 32 15 11 28"
+                  fill="#FFF7EF"
+                  stroke="none"
+                  opacity=".15"
+                />
+              </g>
+            </defs>
+
+            <!-- Tissue and foliage sit behind the gathered stems. -->
+            <path
+              d="M93 325 L153 278 C181 301 210 314 240 328 C270 314 299 301 327 278 L387 325 L351 453 L129 453 Z"
+              fill="url(#paper-back)"
+              stroke="#4A2530"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+            <g
+              fill="#24513D"
+              stroke="#193A31"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M202 287 C158 258 112 267 80 302 C124 307 166 302 211 294 Z"
+              />
+              <path
+                d="M278 287 C322 258 368 267 400 302 C356 307 314 302 269 294 Z"
+              />
+              <path
+                d="M216 304 C178 284 147 293 122 323 C158 325 190 319 224 310 Z"
+                fill="#2F6548"
+              />
+              <path
+                d="M264 304 C302 284 333 293 358 323 C322 325 290 319 256 310 Z"
+                fill="#2F6548"
+              />
+            </g>
+
+            <!-- Individually curved stems meet at the hand-held tie point. -->
+            <g
+              fill="none"
+              stroke="#27513D"
+              stroke-width="7"
+              stroke-linecap="round"
+            >
+              <path d="M115 202 C142 237 190 291 235 341" />
+              <path d="M151 165 C171 221 203 284 237 341" />
+              <path d="M192 142 C200 210 218 282 239 341" />
+              <path d="M234 129 C237 203 239 277 240 341" />
+              <path d="M276 145 C267 212 254 283 241 341" />
+              <path d="M318 170 C297 226 270 288 243 341" />
+              <path d="M359 201 C327 242 280 297 245 341" />
+              <path d="M135 235 C162 264 204 305 237 341" />
+              <path d="M178 202 C194 246 219 292 239 341" />
+              <path d="M222 184 C227 239 234 292 240 341" />
+              <path d="M266 189 C260 241 251 296 241 341" />
+              <path d="M309 217 C287 259 263 301 243 341" />
+              <path d="M164 269 C188 288 217 315 238 341" />
+              <path d="M213 256 C223 288 232 315 240 341" />
+              <path d="M263 262 C256 290 248 316 241 341" />
+              <path d="M306 273 C283 295 261 319 243 341" />
+            </g>
+            <g
+              fill="none"
+              stroke="#80A164"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity=".55"
+            >
+              <path d="M115 202 C142 237 190 291 235 341" />
+              <path d="M151 165 C171 221 203 284 237 341" />
+              <path d="M192 142 C200 210 218 282 239 341" />
+              <path d="M234 129 C237 203 239 277 240 341" />
+              <path d="M276 145 C267 212 254 283 241 341" />
+              <path d="M318 170 C297 226 270 288 243 341" />
+              <path d="M359 201 C327 242 280 297 245 341" />
+            </g>
+
+            <!-- Back blooms form the rounded outer edge of the bouquet. -->
+            <g>
+              <use
+                href="#tulip-side"
+                transform="translate(116 175) rotate(-18) scale(.82)"
+                fill="#DA6972"
+              />
+              <use
+                href="#tulip-open"
+                transform="translate(151 133) rotate(-10) scale(.93)"
+                fill="#E85D5F"
+              />
+              <use
+                href="#tulip-cup"
+                transform="translate(192 108) rotate(-4) scale(1)"
+                fill="#D94E78"
+              />
+              <use
+                href="#tulip-open"
+                transform="translate(234 91) rotate(2) scale(1.08)"
+                fill="#B93C58"
+              />
+              <use
+                href="#tulip-cup"
+                transform="translate(276 112) rotate(6) scale(.96)"
+                fill="#F07B71"
+              />
+              <use
+                href="#tulip-open"
+                transform="translate(318 139) rotate(12) scale(.91)"
+                fill="#E5AC46"
+              />
+              <use
+                href="#tulip-side"
+                transform="translate(359 174) rotate(20) scale(-.8 .8)"
+                fill="#E36569"
+              />
+            </g>
+
+            <!-- Staggered middle and front layers create natural overlap and depth. -->
+            <g>
+              <use
+                href="#tulip-cup"
+                transform="translate(135 204) rotate(-13) scale(.92)"
+                fill="#F18A73"
+              />
+              <use
+                href="#tulip-open"
+                transform="translate(178 166) rotate(-6) scale(1.04)"
+                fill="#E85570"
+              />
+              <use
+                href="#tulip-cup"
+                transform="translate(222 146) rotate(-1) scale(1.13)"
+                fill="#CF466A"
+              />
+              <use
+                href="#tulip-open"
+                transform="translate(266 153) rotate(7) scale(1.06)"
+                fill="#E96B68"
+              />
+              <use
+                href="#tulip-cup"
+                transform="translate(309 183) rotate(14) scale(.94)"
+                fill="#F0A54A"
+              />
+              <use
+                href="#tulip-side"
+                transform="translate(344 215) rotate(18) scale(-.8 .8)"
+                fill="#DF7182"
+              />
+            </g>
+            <g>
+              <use
+                href="#tulip-side"
+                transform="translate(164 234) rotate(-8) scale(.98)"
+                fill="#E96863"
+              />
+              <use
+                href="#tulip-open"
+                transform="translate(213 216) rotate(-2) scale(1.12)"
+                fill="#F18D78"
+              />
+              <use
+                href="#tulip-cup"
+                transform="translate(263 223) rotate(5) scale(1.09)"
+                fill="#D94E71"
+              />
+              <use
+                href="#tulip-side"
+                transform="translate(306 239) rotate(11) scale(.94)"
+                fill="#E5AC46"
+              />
+            </g>
+
+            <!-- Long pointed leaves weave between the flowers and the wrapping. -->
+            <g
+              fill="#356A49"
+              stroke="#193A31"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M190 318 C156 293 133 296 112 322 C143 330 169 329 199 323 Z"
+              />
+              <path
+                d="M216 327 C190 292 171 285 153 294 C166 320 186 334 218 337 Z"
+                fill="#28573F"
+              />
+              <path
+                d="M290 318 C324 293 347 296 368 322 C337 330 311 329 281 323 Z"
+              />
+              <path
+                d="M264 327 C290 292 309 285 327 294 C314 320 294 334 262 337 Z"
+                fill="#28573F"
+              />
+              <path
+                d="M236 333 C219 303 213 282 221 263 C244 283 251 306 244 335 Z"
+                fill="#407650"
+              />
+            </g>
+            <g
+              fill="none"
+              stroke="#91B06D"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              opacity=".75"
+            >
+              <path d="M116 322 C145 316 169 317 193 321" />
+              <path d="M157 295 C176 310 192 324 214 335" />
+              <path d="M364 322 C335 316 311 317 287 321" />
+              <path d="M323 295 C304 310 288 324 266 335" />
+              <path d="M222 267 C234 288 239 310 240 331" />
+            </g>
+
+            <!-- A folded kraft sleeve and ribbon hide the stem ends like a bouquet being held. -->
+            <path
+              d="M96 325 C148 314 194 321 240 341 C286 321 332 314 384 325 L348 455 L132 455 Z"
+              fill="url(#paper-front)"
+              stroke="#4A2530"
+              stroke-width="4.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M96 325 L240 341 L132 455 Z"
+              fill="#F1C48B"
+              opacity=".72"
+            />
+            <path
+              d="M384 325 L240 341 L348 455 Z"
+              fill="#B96F49"
+              opacity=".24"
+            />
+            <g
+              fill="none"
+              stroke="#8E5A44"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity=".45"
+            >
+              <path d="M240 341 L179 448" />
+              <path d="M240 341 L218 453" />
+              <path d="M240 341 L262 453" />
+              <path d="M240 341 L301 448" />
+            </g>
+            <path
+              d="M150 367 C191 378 289 378 330 367 L323 393 C283 403 197 403 157 393 Z"
+              fill="url(#ribbon)"
+              stroke="#4A2530"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M240 374 C226 365 213 371 216 382 C220 393 233 389 240 383 C247 389 260 393 264 382 C267 371 254 365 240 374 Z"
+              fill="#C96580"
+              stroke="#4A2530"
+              stroke-width="2.5"
+            />
+
+            <!-- sparkles -->
+            <g fill="#FFF5E8" class="sparkle-twinkle">
+              <path
+                transform="translate(78,120)"
+                d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"
+              />
+              <path
+                transform="translate(410,150) scale(.7)"
+                d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"
+              />
+              <path
+                transform="translate(60,230) scale(.6)"
+                d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"
+              />
+              <circle cx="430" cy="230" r="4" />
+              <circle cx="96" cy="270" r="3" />
+            </g>
+          </svg>
+        </div>
+        <p class="lede script bouquet-caption">
+          A beautiful bouquet for your special day 🌷
+        </p>
+        <button class="btn" onclick="nextScreen()">Continue &#8594;</button>
+      </section>
+
+      <!-- 3. GIFT -->
+      <!-- 3. LETTER -->
+      <section class="screen" id="screen-gift">
+        <p class="eyebrow">a little letter for you</p>
+        <h2>A letter from my heart</h2>
+
+        <div class="letter-stage">
+          <div
+            class="love-letter"
+            id="giftBox"
+            onclick="openGift()"
+            role="button"
+            tabindex="0"
+            aria-label="Open your birthday letter"
+          >
+            <!-- Envelope -->
+            <div class="envelope">
+              <div class="envelope-paper"></div>
+
+              <div class="envelope-back"></div>
+
+              <div class="envelope-flap">
+                <div class="flap-inner"></div>
+              </div>
+
+              <div class="letter-seal">
+                <span>♥</span>
+              </div>
+
+              <div class="envelope-front"></div>
+            </div>
+
+            <!-- Letter inside -->
+            <div class="letter-paper" id="giftLid">
+              <div class="letter-content">
+                <p class="letter-dear script">Dear Birthday Girl,</p>
+
+                <p>
+                  Happy birthday! 💗 I hope today reminds you just how special
+                  you are and how many little reasons there are to smile.
+                </p>
+
+                <p>
+                  Take care of yourself, enjoy the little things, and keep being
+                  the wonderful person you are. You deserve a year filled with
+                  happiness, good health, beautiful memories, and plenty of
+                  moments that make you genuinely happy. 🌷
+                </p>
+
+                <p>
+                  And honestly... getting to celebrate you is already one of my
+                  favorite parts of today. So please stay cute, keep smiling,
+                  and enjoy your special day. 😌💕
+                </p>
+
+                <p class="letter-signoff script">
+                  With lots of love,<br />
+                  Someone who thinks you're pretty special 💌
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="gift-hint" id="giftHint">Click the letter to open it 💌</p>
+
+        <div class="gift-message" id="giftMessage">
+          <p class="script gift-message-title">A little something for you 💗</p>
+          <p class="gift-message-copy">
+            May your birthday be as lovely, warm, and unforgettable as you are.
+            Enjoy every little moment today. 🌷✨
+          </p>
+        </div>
+
+        <button class="btn hidden" id="giftNext" onclick="nextScreen()">
+          Continue &#8594;
+        </button>
+      </section>
+
+      <!-- 4. PHOTOS -->
+      <section class="screen" id="screen-photos">
+        <p class="eyebrow">Random Pictures</p>
+
+        <h2>A few memories</h2>
+
+        <p class="lede">A few special/random moments worth remembering. 💕</p>
+
+        <div class="polaroid-grid" id="photoGrid">
+          <!-- Images will be added here by JavaScript -->
+        </div>
+
+        <button class="btn" onclick="nextScreen()">Continue &#8594;</button>
+      </section>
+
+      <!-- 5. WISHES -->
+      <section class="screen" id="screen-wishes">
+        <p class="eyebrow">with all my heart</p>
+        <h2>Birthday wishes for you</h2>
+        <div class="wish-grid" id="wishGrid"></div>
+        <button class="btn" onclick="nextScreen()">Continue &#8594;</button>
+      </section>
+
+      <!-- 6. MUSIC -->
+      <section class="screen" id="screen-music">
+        <p class="eyebrow">a little tune</p>
+        <h2>Some birthday music</h2>
+        <div class="music-stage">
+          <div class="disc" id="disc">
+            <div class="notes-layer" id="notesLayer"></div>
+          </div>
+          <button id="musicToggle" onclick="toggleMusic()">&#9658;</button>
+        </div>
+        <button class="btn" onclick="nextScreen()">Continue &#8594;</button>
+      </section>
+
+      <!-- 7. CAKE -->
+      <section class="screen" id="screen-cake">
+        <p class="eyebrow">make a wish</p>
+        <h2>Blow out the candles</h2>
+
+        <div class="cake-stage">
+          <div class="candle-row" id="candleRow"></div>
+
+          <div class="cake">
+            <div class="tier top"></div>
+            <div class="tier bottom"><div class="drip"></div></div>
+          </div>
+
+          <div class="plate"></div>
+        </div>
+
+        <p class="cake-hint" id="cakeHint">
+          🎤 Click below, then blow into your microphone!
+        </p>
+
+        <button class="btn" id="micBtn" onclick="startBlowDetection()">
+          🎤 Use Microphone
+        </button>
+
+        <button class="btn hidden" id="cakeNext" onclick="nextScreen()">
+          See the finale &#8594;
+        </button>
+      </section>
+
+      <!-- 8. FINAL -->
+      <section class="screen" id="screen-final">
+        <canvas id="fireworks-canvas"></canvas>
+        <div class="float-icons" id="floatIcons"></div>
+        <p class="eyebrow final-content">and just like that</p>
+        <h1 class="final-title script">
+          🎉 Happy Birthday <span id="finalName">Miss. Kulot</span>! 🎉
+        </h1>
+        <p class="lede final-content">
+          Here's to another year of smiles, fun, unforgettable moments, and you
+          being your adorable self. I hope this year treats you extra well. 💕
+        </p>
+        <button class="btn solid" id="restartBtn" onclick="goTo(0)">
+          Play it again &#10084;
+        </button>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
